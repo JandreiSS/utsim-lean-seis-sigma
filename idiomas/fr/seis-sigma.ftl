@@ -2336,5 +2336,6 @@ l17-cabecalho = D'UTSim Ambiental (modèle { $modelo }), scénario { $cenario }.
 l17-diferenca_linha = { $metrica } : { $media } (de { $de } à { $ate })
 l17-investimento = Investissement : { $valor }
 l17-vida = Durée de vie : { $anos } ans
+l17-vida_um = Durée de vie : 1 an
 l17-vsm_linha = { $no } : { $kwh } kWh et { $co2e } kg CO₂e
 l17-teste_linha = { $metrica } : différence { $dif }, p = { $p } ({ $origem })

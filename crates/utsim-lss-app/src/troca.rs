@@ -169,10 +169,15 @@ impl PedidoOportunidade {
         if o.investimento.is_some() || o.vida_anos.is_some() {
             linhas.push(String::new());
             if let Some(v) = o.investimento {
-                linhas.push((t.investimento)(&num(v)));
+                // Dinheiro no formato da língua, como os ganhos do projeto.
+                linhas.push((t.investimento)(&crate::text::money(v)));
             }
             if let Some(a) = o.vida_anos {
-                linhas.push((t.vida)(&num(a)));
+                linhas.push(if a == 1.0 {
+                    t.vida_um.to_string()
+                } else {
+                    (t.vida)(&num(a))
+                });
             }
         }
         if !o.linha_vsm.is_empty() {

@@ -937,34 +937,9 @@ impl App {
             }
         }
         let lines = [s.folder().title().to_string()];
-        if !s.folder().is_portfolio() {
-            // "Mais telas" no pé da barra (a barra comum ocupa o resto da altura).
-            let tl = crate::text::l16::l16();
-            let rotulo = if self.l1.mais {
-                tl.menos_telas
-            } else {
-                tl.mais_telas
-            };
-            egui::Panel::bottom("mais_telas")
-                .show_separator_line(false)
-                .show(ui, |ui| {
-                    ui.add_space(4.0);
-                    if ui.button(rotulo).clicked() {
-                        self.l1.mais = !self.l1.mais;
-                    }
-                    ui.add_space(6.0);
-                    self.idioma_na_barra(ui);
-                    ui.add_space(4.0);
-                });
-        } else {
-            egui::Panel::bottom("idioma_carteira")
-                .show_separator_line(false)
-                .show(ui, |ui| {
-                    ui.add_space(4.0);
-                    self.idioma_na_barra(ui);
-                    ui.add_space(4.0);
-                });
-        }
+        // O pé da barra da família: "Mais telas" (num projeto) e a língua.
+        let projeto = !s.folder().is_portfolio();
+        let mut nav = self.nav;
         Barra {
             nome: t.app_name,
             cor: screens::inicio::COR,
@@ -972,7 +947,22 @@ impl App {
             linhas: &lines,
             grupos: &groups,
         }
-        .mostrar(ui, &mut self.nav);
+        .mostrar_com_pe(ui, &mut nav, |ui| {
+            if projeto {
+                let tl = crate::text::l16::l16();
+                let rotulo = if self.l1.mais {
+                    tl.menos_telas
+                } else {
+                    tl.mais_telas
+                };
+                if ui.button(rotulo).clicked() {
+                    self.l1.mais = !self.l1.mais;
+                }
+                ui.add_space(6.0);
+            }
+            self.idioma_na_barra(ui);
+        });
+        self.nav = nav;
     }
 
     /// A text box bound to a field: shows the current value, keeps what is typed while it

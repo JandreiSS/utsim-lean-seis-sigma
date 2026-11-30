@@ -141,7 +141,7 @@ fn the_opportunity_of_ambiental_becomes_an_idea_in_the_portfolio() {
         "CO₂e (kg): -12,34 (de -15 a -9,6)",
         "Energia (kWh): -150 (de -180,5 a -119,5)",
         "Custo: -310",
-        "Investimento: 25000",
+        "Investimento: R$ 25.000,00",
         "Vida útil: 10 anos",
         "Forno 1 (Assar): 0,82 kWh e 0,067 kg CO₂e",
         "Esteira: 0,05 kWh e – kg CO₂e",
@@ -149,6 +149,18 @@ fn the_opportunity_of_ambiental_becomes_an_idea_in_the_portfolio() {
     ] {
         assert!(ideia.data.contains(t), "falta {t:?} em\n{}", ideia.data);
     }
+
+    // One year, in the singular.
+    let mut um = lido.clone();
+    um.oportunidade.vida_anos = Some(1.0);
+    assert!(
+        um.dados().contains(
+            "Vida útil: 1 ano
+"
+        ),
+        "{}",
+        um.dados()
+    );
 
     // The app opened with the request: the window waits for the portfolio.
     assert!(app.receber_pedido(&caminho));
